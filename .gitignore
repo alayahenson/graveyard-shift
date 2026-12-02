@@ -1,0 +1,8 @@
+# Graveyard Shift local artifacts
+.DS_Store
+*.log
+
+# NOTE: .kiro/ is intentionally NOT ignored.
+# Devpost/Kiroween rules require the /.kiro directory (specs, steering,
+# hooks) to be present in the submitted repository. Adding it here would
+# risk disqualification.
