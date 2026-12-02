@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graveyard Shift — a haunted focus manor</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="fog fog-a" id="fogA"></div>
+<div class="fog fog-b" id="fogB"></div>
+
+<header class="topbar">
+  <div>
+    <h1>🪦 Graveyard Shift</h1>
+    <p class="tagline">Your unfinished tasks are restless souls. Focus to lay them to rest — room by room.</p>
+  </div>
+  <button id="soundToggle" class="ghost-btn" aria-pressed="false" title="Toggle completion chime">🔕 Chime off</button>
+</header>
+
+<main>
+  <section class="manor-wrap" aria-label="The manor">
+    <div id="manor" class="manor" role="img" aria-label="A manor with six rooms that light up as you complete focus sessions"></div>
+    <p id="manorCaption" class="manor-caption">The manor is dark. Complete a séance to light the first room.</p>
+    <p id="restoredBanner" class="restored hidden">✨ THE MANOR IS RESTORED ✨ Every room burns bright. The souls sing your name (kindly).</p>
+  </section>
+
+  <section class="panel timer-panel" aria-label="Focus timer">
+    <div class="timer-mode">
+      <button data-mode="focus" class="mode-btn active">Séance (focus)</button>
+      <button data-mode="break" class="mode-btn">Haunt break</button>
+      <label class="custom-min">Custom
+        <input id="customMinutes" type="number" min="1" max="180" value="25"> min
+      </label>
+    </div>
+    <div id="clock" class="clock">25:00</div>
+    <p id="boundSoul" class="bound">No soul bound. Select one below — or run an unbound séance.</p>
+    <div class="timer-controls">
+      <button id="startBtn" class="primary">Begin séance</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+      <button id="demoBtn" class="demo">⚡ Run 10-second demo séance</button>
+    </div>
+    <p class="stats" id="statsLine">Séances: 0 · Focus: 0 min · Souls rested: 0</p>
+  </section>
+
+  <section class="panel" aria-label="Souls">
+    <h2>The Souls (your tasks)</h2>
+    <form id="addForm" class="add-form">
+      <input id="newTitle" type="text" placeholder="Name a soul… e.g. Finish the report" maxlength="80" required>
+      <label>Sessions <input id="newSessions" type="number" min="1" max="8" value="2"></label>
+      <button type="submit" class="primary">Summon</button>
+    </form>
+    <ul id="soulList" class="soul-list"></ul>
+    <p id="emptyHint" class="hint">No souls yet. Summon your first task — if you dare leave it unfinished.</p>
+  </section>
+
+  <section class="panel" aria-label="Séance log">
+    <h2>Séance Log</h2>
+    <ul id="logList" class="log-list"></ul>
+    <p id="logEmpty" class="hint">Nothing yet. The night is young.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built with Kiro (spec-driven) for Kiroween 2026 · Costume Contest · All data stays in your browser (localStorage).</p>
+</footer>
+
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
